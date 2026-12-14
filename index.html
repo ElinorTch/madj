@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Madj Game</title>
+</head>
+
+<body>
+    <div id="afficheWiner">
+        <div class="contenu">
+            <div class="image">
+                <img src="Success factors-amico.png" alt="">
+            </div>
+            <h1 id="vainqueur"></h1>
+            <p>Score : <span id="score-value"></span></p>
+            <button onclick="fermer()">
+                <span>Fermer</span>
+            </button>
+        </div>
+    </div>
+    <div class="cont">
+        <div id="game-container">
+            <h1>Madj Game</h1>
+            <div class="contenu-du-jeu">
+                <h3>Tour du joueur &nbsp; <b id="idJoueur"></b></h3>
+                <div id="board-container"></div>
+                <div id="scores">
+                    <div class="joueur1">
+                        <div class="innerJ">
+                            <p>Black </p>
+                            <p class="bouleNoir"></p>
+                        </div>
+                        <div class="subInnerJ1">
+                            <span id="scr-black-value"></span>
+                        </div>
+                    </div>
+                    <div class="joueur2">
+                        <div class="innerJ">
+                            <p>White </p>
+                            <p class="bouleBlanche"></p>
+                        </div>
+                        <div class="subInnerJ1">
+                            <span id="scr-white-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="sunAnimation"></div>
+        <div id="moonAnimation"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
