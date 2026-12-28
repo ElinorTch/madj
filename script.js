@@ -1,12 +1,7 @@
-/* ============================================================
-   MADJ GAME
-   ============================================================ */
-
 const NAME  = { black: 'Noir', white: 'Blanc' };
 const DIRS  = [[1,0],[0,1],[1,1],[1,-1]];
 const other = p => p === 'black' ? 'white' : 'black';
 
-// ── State ─────────────────────────────────────────────────────
 let S = fresh(6, 'black', 'home');
 
 function fresh(size, turn, screen) {
@@ -36,7 +31,6 @@ function applyMove(s, r, c) {
   const board = s.board.map(row => row.slice());
   board[r][c] = p;
 
-  // Find best consecutive line
   let best = [];
   DIRS.forEach(([dr, dc]) => {
     const line = [[r,c]];
@@ -70,7 +64,6 @@ function setState(next) {
   render();
 }
 
-// ── DOM refs ──────────────────────────────────────────────────
 const $night       = document.getElementById('night');
 const $mark        = document.getElementById('mark');
 const $board       = document.getElementById('board');
@@ -100,7 +93,6 @@ const $btnReplay   = document.getElementById('btn-replay');
 const $btnSmaller  = document.getElementById('btn-smaller');
 const $btnBigger   = document.getElementById('btn-bigger');
 
-// ── Render ────────────────────────────────────────────────────
 function render() {
   const s = S, n = s.size;
   const home    = s.screen === 'home';
@@ -111,7 +103,6 @@ function render() {
   const won     = over && s.winner !== 'draw' ? s.winner : null;
   const lead    = play ? s.turn : null;
 
-  // ── Night split ─────────────────────────────
   let split, nightH;
   if (won === 'black')       { split = '100%'; nightH = '100%'; }
   else if (won === 'white')  { split = '0%';   nightH = '0%';   }
@@ -122,33 +113,26 @@ function render() {
   $night.style.width  = split;
   $night.style.setProperty('--night-h', nightH);
 
-  // ── inkL / inkR (text colors) ───────────────
   const inkL = won === 'white' ? '#101613' : '#F4F7F4';
   const inkR = won === 'black' ? '#F4F7F4' : '#101613';
   $sideBlack.style.color = inkL;
   $sideWhite.style.color = inkR;
 
-  // ── Turn color (for hover hint) ─────────────
   const turnColor = s.turn === 'black' ? '#101613' : '#FFFFFF';
   $plate.style.setProperty('--turn', turnColor);
 
-  // ── Mark (logo during play) ─────────────────
   $mark.style.display = home ? 'none' : 'block';
   $mark.style.color   = inkL;
 
-  // ── Home / Play sides ───────────────────────
   show($homeBlack,  home,  'flex');
   show($homeWhite,  home,  'flex');
   show($playBlack, !home, 'flex');
   show($playWhite, !home, 'flex');
 
-  // Update subtitle with size
   $subtitleW.textContent = `Le premier qui aligne ${n} pions, dans n'importe quel sens, gagne.`;
 
-  // ── Size output ─────────────────────────────
   $sizeOutput.textContent = `${n} × ${n}`;
 
-  // ── Plate header ────────────────────────────
   show($sizeRow,  home);
   show($msg,     !home);
 
@@ -162,7 +146,6 @@ function render() {
     $msg.style.display = 'flex';
   }
 
-  // ── Scores & pips ───────────────────────────
   $scoreBlack.textContent = s.scores.black;
   $scoreWhite.textContent = s.scores.white;
   renderPips($pipsBlack, s.scores.black, n, inkL);
@@ -170,7 +153,6 @@ function render() {
   $pipsBlack.setAttribute('aria-label', `Meilleur alignement : ${s.scores.black} sur ${n}`);
   $pipsWhite.setAttribute('aria-label', `Meilleur alignement : ${s.scores.white} sur ${n}`);
 
-  // ── Tags ────────────────────────────────────
   const tagFor = p => {
     if (lead === p) return 'À toi de jouer';
     if (won  === p) return s.byQuit ? 'Victoire par abandon' : 'Victoire';
@@ -179,7 +161,6 @@ function render() {
   renderTag($tagBlack, tagFor('black'));
   renderTag($tagWhite, tagFor('white'));
 
-  // ── Footer buttons ───────────────────────────
   show($btnStart,   home);
   show($btnAbandon, calm);
   show($btnStay,    confirm);
@@ -187,7 +168,6 @@ function render() {
   show($btnToHome,  over);
   show($btnReplay,  over);
 
-  // ── Board ────────────────────────────────────
   const winLine = won && !s.byQuit ? s.lines[won] : [];
   const has = (r, c) => winLine.some(q => q[0] === r && q[1] === c);
 
@@ -195,7 +175,6 @@ function render() {
   $board.style.gridTemplateRows    = `repeat(${n}, minmax(0,1fr))`;
   $board.style.gap                 = n > 7 ? '5px' : '8px';
 
-  // Rebuild only on structural changes (size), otherwise update cells
   const existing = $board.querySelectorAll('.cell');
   if (existing.length !== n * n) {
     $board.innerHTML = '';
@@ -263,7 +242,6 @@ function show(el, visible, displayVal = '') {
   el.style.display = visible ? displayVal : 'none';
 }
 
-// ── Event handlers ────────────────────────────────────────────
 function onCellClick(e) {
   const r = parseInt(e.currentTarget.dataset.row);
   const c = parseInt(e.currentTarget.dataset.col);
@@ -294,7 +272,6 @@ $btnToHome.addEventListener('click', () =>
 $btnReplay.addEventListener('click', () =>
   setState(s => fresh(s.size, Math.random() < .5 ? 'black' : 'white', 'play')));
 
-// Space = abandon shortcut
 document.addEventListener('keydown', e => {
   if (e.key === ' ' && S.screen === 'play' && !S.confirm) {
     e.preventDefault();
@@ -302,5 +279,4 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// ── First render ──────────────────────────────────────────────
 render();

@@ -9,23 +9,17 @@
 <body>
 
 <div id="root">
-  <!-- Animated dark half -->
   <div id="night"></div>
 
-  <!-- Logo mark (shown during play) -->
   <p id="mark">Madj Game</p>
 
-  <!-- 3-column stage -->
   <main id="stage">
 
-    <!-- ── Left: Black player ───────────────── -->
     <section id="side-black" class="side" aria-label="Noir">
-      <!-- Home view -->
       <div id="home-black" style="display:flex; flex-direction:column; gap:20px">
         <h1 class="title">Madj</h1>
         <p class="subtitle">Chacun son tour, posez un pion à côté d'un pion déjà en place.</p>
       </div>
-      <!-- Play view -->
       <div id="play-black" class="play-row" style="display:none; width:100%; flex-direction:column; gap:20px">
         <h2 class="player-label">Noir</h2>
         <div class="player-score" id="score-black">0</div>
@@ -36,12 +30,9 @@
       </div>
     </section>
 
-    <!-- ── Center: Board card ───────────────── -->
     <section id="plate" aria-label="Plateau">
 
-      <!-- Header -->
       <div id="plate-header">
-        <!-- Home: size picker -->
         <div id="size-row" style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px">
           <span style="font-size:18px; font-weight:600">Taille de la grille</span>
           <div id="size-controls">
@@ -54,37 +45,27 @@
             </button>
           </div>
         </div>
-        <!-- Play: message -->
         <p id="plate-message" style="display:none; width:100%"></p>
       </div>
 
-      <!-- Board grid -->
       <div id="board"></div>
 
-      <!-- Footer buttons -->
       <div id="plate-footer">
-        <!-- Home state -->
         <button class="btn-action btn-primary" id="btn-start" type="button">Tirer au sort et jouer</button>
-        <!-- Play: calm -->
         <button class="btn-action btn-dark" id="btn-abandon" type="button" style="display:none">Abandonner</button>
-        <!-- Play: confirm -->
         <button class="btn-action btn-dark" id="btn-stay" type="button" style="display:none">Continuer</button>
         <button class="btn-action btn-light" id="btn-quit" type="button" style="display:none">Oui, abandonner</button>
-        <!-- Over -->
         <button class="btn-action btn-dark" id="btn-to-home" type="button" style="display:none">Changer la grille</button>
         <button class="btn-action btn-primary" id="btn-replay" type="button" style="display:none">Rejouer</button>
       </div>
 
     </section>
 
-    <!-- ── Right: White player ──────────────── -->
     <section id="side-white" class="side" aria-label="Blanc">
-      <!-- Home view -->
       <div id="home-white" style="display:flex; flex-direction:column; gap:20px">
         <p class="title">Game</p>
         <p class="subtitle" id="subtitle-white">Le premier qui aligne 6 pions, dans n'importe quel sens, gagne.</p>
       </div>
-      <!-- Play view -->
       <div id="play-white" class="play-row" style="display:none; width:100%; flex-direction:column; gap:20px">
         <h2 class="player-label">Blanc</h2>
         <div class="player-score" id="score-white">0</div>
