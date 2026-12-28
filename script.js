@@ -47,7 +47,7 @@ function applyMove(s, r, c) {
   if (best.length > n.scores[p]) { n.scores[p] = best.length; n.lines[p] = best; }
 
   const full = board.every(row => row.every(Boolean));
-  if (n.scores[p] >= s.size) {
+  if (n.scores[p] >= 4) {
     n.screen = 'over'; n.winner = p;
   } else if (full) {
     const { black, white } = n.scores;
@@ -129,7 +129,7 @@ function render() {
   show($playBlack, !home, 'flex');
   show($playWhite, !home, 'flex');
 
-  $subtitleW.textContent = `Le premier qui aligne ${n} pions, dans n'importe quel sens, gagne.`;
+  $subtitleW.textContent = `Le premier qui aligne 4 pions, dans n'importe quel sens, gagne.`;
 
   $sizeOutput.textContent = `${n} × ${n}`;
 
@@ -137,7 +137,7 @@ function render() {
   show($msg,     !home);
 
   if (!home) {
-    let message = `Alignez ${n} pions pour gagner`;
+    let message = `Alignez 4 pions pour gagner`;
     if (play && s.first) message = `Le sort a choisi : ${NAME[s.turn]} commence`;
     if (confirm)         message = `${NAME[s.turn]}, abandonner la partie ?`;
     if (over)            message = won ? `${NAME[won]} gagne !` : 'Match nul';
@@ -148,10 +148,10 @@ function render() {
 
   $scoreBlack.textContent = s.scores.black;
   $scoreWhite.textContent = s.scores.white;
-  renderPips($pipsBlack, s.scores.black, n, inkL);
-  renderPips($pipsWhite, s.scores.white, n, inkR);
-  $pipsBlack.setAttribute('aria-label', `Meilleur alignement : ${s.scores.black} sur ${n}`);
-  $pipsWhite.setAttribute('aria-label', `Meilleur alignement : ${s.scores.white} sur ${n}`);
+  renderPips($pipsBlack, s.scores.black, 4, inkL);
+  renderPips($pipsWhite, s.scores.white, 4, inkR);
+  $pipsBlack.setAttribute('aria-label', `Meilleur alignement : ${s.scores.black} sur 4`);
+  $pipsWhite.setAttribute('aria-label', `Meilleur alignement : ${s.scores.white} sur 4`);
 
   const tagFor = p => {
     if (lead === p) return 'À toi de jouer';
